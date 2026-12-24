@@ -11,14 +11,14 @@ function showToast(text) {
   if (!toast) {
     toast = document.createElement("div");
     toast.id = "uniToast";
-    toast.style.cssText = "position:fixed;bottom:22px;right:22px;background:#101c30;color:#fff;border-left:4px solid #22c55e;padding:14px 18px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.25);font-size:14px;z-index:2000;max-width:340px;line-height:1.45;transition:opacity 0.3s;";
+    toast.style.cssText = "position:fixed;bottom:24px;right:24px;background:#101c30;color:#fff;border-left:5px solid #22c55e;padding:16px 20px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.3);font-size:15px;z-index:2000;max-width:360px;line-height:1.5;transition:opacity 0.3s;";
     document.body.appendChild(toast);
   }
   toast.innerHTML = text;
   toast.style.opacity = "1";
   toast.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { toast.style.opacity = "0"; setTimeout(() => toast.style.display = "none", 300); }, 5000);
+  window._toastTimer = setTimeout(() => { toast.style.opacity = "0"; setTimeout(() => toast.style.display = "none", 300); }, 6000);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -27,10 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (waHeader) { waHeader.href = waLink; }
 
   const form = document.getElementById("autoForm");
-  const ticket = document.getElementById("autoTicket");
-  const recapBox = document.getElementById("autoRecap");
-  const waDirect = document.getElementById("waDirect");
-
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const ref = "UNI-" + Math.floor(100000 + Math.random() * 900000);
@@ -52,11 +48,10 @@ document.addEventListener("DOMContentLoaded", () => {
       details ? "Détails : " + details : null
     ].filter(Boolean).join("\n");
 
-    recapBox.textContent = msg;
-    ticket.style.display = "block";
-    waDirect.href = waLink + "?text=" + encodeURIComponent(msg);
-    ticket.scrollIntoView({ behavior: "smooth" });
+    closeBooking();
+    showToast("✅ <strong>Demande validée (" + ref + ")</strong><br>Votre demande est confirmée. Transmission WhatsApp en cours...");
 
-    showToast("✅ <strong>Demande validée (" + ref + ")</strong><br>Votre réservation est confirmée.");
+    const fullUrl = waLink + "?text=" + encodeURIComponent(msg);
+    setTimeout(() => { window.open(fullUrl, "_blank"); }, 400);
   });
 });
