@@ -11,14 +11,13 @@ function showToast(text) {
   if (!toast) {
     toast = document.createElement("div");
     toast.id = "uniToast";
-    toast.style.cssText = "position:fixed;bottom:24px;right:24px;background:#101c30;color:#fff;border-left:5px solid #22c55e;padding:16px 20px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.3);font-size:15px;z-index:2000;max-width:360px;line-height:1.5;transition:opacity 0.3s;";
+    toast.style.cssText = "position:fixed;bottom:24px;right:24px;background:#101c30;color:#fff;border-left:5px solid #22c55e;padding:16px 20px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.3);font-size:15px;z-index:2000;max-width:360px;line-height:1.5;";
     document.body.appendChild(toast);
   }
   toast.innerHTML = text;
-  toast.style.opacity = "1";
   toast.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { toast.style.opacity = "0"; setTimeout(() => toast.style.display = "none", 300); }, 6000);
+  window._toastTimer = setTimeout(() => { toast.style.display = "none"; }, 6000);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -49,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ].filter(Boolean).join("\n");
 
     closeBooking();
-    showToast("✅ <strong>Demande validée (" + ref + ")</strong><br>Votre demande est confirmée. Transmission WhatsApp en cours...");
+    showToast("✅ <strong>Demande validée (" + ref + ")</strong><br>Votre demande est confirmée. Ouverture de WhatsApp...");
 
     const fullUrl = waLink + "?text=" + encodeURIComponent(msg);
     setTimeout(() => { window.open(fullUrl, "_blank"); }, 400);
