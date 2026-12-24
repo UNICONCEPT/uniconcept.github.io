@@ -1,0 +1,47 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNICONCEPT — Transport utilitaire & Livraison rapide</title>
+<meta name="description" content="UNICONCEPT : transport utilitaire et livraison rapide en Tunisie. Petit prix, grand service. Choisissez, validez, envoyez.">
+<link rel="icon" href="assets/logo-rond.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#"><img src="assets/logo-rond.png" alt="UNICONCEPT"><span><b>UNI<em>CONCEPT</em></b><small>TRANSPORT · LIVRAISON RAPIDE</small></span></a>
+<nav><a href="#choix">Tarifs</a><a class="wa" href="https://wa.me/21655637833" target="_blank" rel="noopener">WhatsApp</a></nav></header>
+<main>
+<section class="hero"><div class="hero-in">
+<p class="kicker light">TRANSPORT UTILITAIRE · LIVRAISON RAPIDE · 7J/7</p>
+<h1>Petit prix, <em>grand service.</em></h1>
+<ul class="chips"><li>Pick-up gratuit</li><li>Cash on Delivery</li><li>Tarif imbattable</li></ul>
+<p class="hero-sub">Grand Tunis en 24 h · 24 gouvernorats sur commande</p>
+<div class="hero-cta"><button class="btn gold" onclick="setClient('Particulier')">Particulier</button>
+<button class="btn outline" onclick="setClient('Professionnel')">Professionnel</button></div>
+</div></section>
+
+<section id="choix"><p class="kicker center">ÉTAPE 1</p><h2>Choisissez votre formule</h2>
+<div class="choices" id="choices"></div>
+<div class="condition"><span>Packs e-commerce jusqu'à 5 kg · Grand Tunis · régions sur commande</span><span>Remises selon volume mensuel réel, sans engagement minimum</span></div></section>
+
+<section id="parcours"><p class="kicker center">ÉTAPE 2</p><h2>Validez votre prestation</h2>
+<form id="form" onsubmit="return false">
+<div class="row"><label>Départ *<input id="depart" placeholder="Ville / adresse"></label>
+<label>Destination *<input id="destination" placeholder="Ville / adresse"></label></div>
+<div class="row"><label>Date<input id="date" type="date"></label>
+<label>Horaire<select id="horaire"><option>Flexible</option><option>Matin</option><option>Après-midi</option><option>Soir</option><option>Urgent</option></select></label></div>
+<div class="row"><label>Chargement<select id="charge"><option>Colis / cartons</option><option>Meubles / mobilier</option><option>Matériel / équipement</option><option>Marchandises diverses</option><option>Véhicule complet</option></select></label>
+<label>Quantité / poids<input id="quantite" placeholder="Ex. 20 colis, 3 kg"></label></div>
+<div class="options">
+<label><input class="opt free" type="checkbox" value="Pick-up gratuit"> Pick-up <span class="gratuit">gratuit</span></label>
+<label><input class="opt free" type="checkbox" value="Cash on Delivery"> Cash on Delivery <span class="gratuit">gratuit</span></label>
+<label><input class="opt paid" type="checkbox" value="Retour (supplément)"> Retour <span class="supp">supplément</span></label>
+<label><input class="opt paid" type="checkbox" value="Aide au chargement (supplément)"> Aide au chargement <span class="supp">supplément</span></label></div>
+<div class="row"><label>Nom / Société *<input id="nom"></label>
+<label>Téléphone *<input id="telephone" type="tel"></label></div>
+<label>Détails (optionnel)<textarea id="details" placeholder="Dimensions, remarques…"></textarea></label>
+</form></section>
+
+<section id="validation"><p class="kicker center">ÉTAPE 3</p><h2>Votre récapitulatif</h2>
+<div id="recap" class="recap"></div>
+<label class="confirm"><input id="confirm" type="checkbox"> Je valide ma demande, tarif final et disponibilité confirmés par UNICONCEPT.</label>
+<button class="btn green" onclick="sendWA()">Valider et envoyer par WhatsApp</button>
+<button class="btn navy" onclick="sendEmail()">Valider et envoyer par email</button>
+<p class="note">55 637 833 · contact@uniconcept.tn</p></section>
+</main>
+<footer>© 2026 UNICONCEPT</footer>
+<script src="script.js"></script></body></html>
