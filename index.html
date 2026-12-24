@@ -62,9 +62,9 @@
           <button type="button" class="btn-pick" onclick="openBooking('Pack Business — 4,400 DT/colis')">Choisir ce pack</button>
         </div>
         <div class="pack-card pro">
-          <div><span class="pack-tag">Volume +500 colis / mois</span><h3 class="pack-title">Pack Pro</h3><div class="pack-price">Sur mesure</div>
+          <div><span class="pack-tag">Volume +500 colis / mois</span><h3 class="pack-title">Pack Pro</h3><div class="pack-price">3,500 DT <small style="font-size:12px;">/ colis</small></div>
           <ul class="pack-list"><li>✓ Remise maximale volume</li><li>✓ Collecte dédiée 7j/7</li><li>✓ Suivi VIP personnalisé</li></ul></div>
-          <button type="button" class="btn-pick" onclick="openBooking('Pack Pro — Volume +500 colis/mois')">Demander le tarif Pro</button>
+          <button type="button" class="btn-pick" onclick="openBooking('Pack Pro — 3,500 DT/colis')">Choisir ce pack</button>
         </div>
         <div class="pack-card">
           <div><span class="pack-tag">Course à la demande</span><h3 class="pack-title">Utilitaire Complet</h3><div class="pack-price">Dès 35,000 DT</div>
@@ -84,7 +84,7 @@
         <div class="menu-grid">
           <div class="menu-field"><label for="fDepart">Lieu de départ *</label><select id="fDepart" required><option value="Tunis">Ex : Tunis</option><option value="Ariana (Raoued, Soukra, Menzah...)">Ariana (Raoued, Soukra, Menzah...)</option><option value="Ben Arous">Ben Arous</option><option value="Manouba">Manouba</option><option value="Autre gouvernorat (24 gouvernorats)">Autre gouvernorat (24 gouvernorats)</option></select></div>
           <div class="menu-field"><label for="fDestination">Destination *</label><select id="fDestination" required><option value="Grand Tunis (Livraison 24h)">Ex : Grand Tunis (Livraison 24h)</option><option value="Cap Bon (Nabeul, Hammamet...)">Cap Bon (Nabeul, Hammamet...)</option><option value="Sahel (Sousse, Monastir, Mahdia)">Sahel (Sousse, Monastir, Mahdia)</option><option value="Nord (Bizerte, Béja, Jendouba...)">Nord (Bizerte, Béja, Jendouba...)</option><option value="Centre & Sud (Sfax, Kairouan, Gabès...)">Centre & Sud (Sfax, Kairouan, Gabès...)</option></select></div>
-          <div class="menu-field"><label for="fFormule">Formule / Pack *</label><select id="fFormule" required><option value="Pack Découverte — 5,400 DT/colis">Pack Découverte — 5,400 DT/colis</option><option value="Pack Business — 4,400 DT/colis">Pack Business — 4,400 DT/colis</option><option value="Pack Pro — Volume +500 colis/mois">Pack Pro — Volume +500 colis/mois</option><option value="Transport Utilitaire / Véhicule complet">Transport Utilitaire / Véhicule complet</option></select></div>
+          <div class="menu-field"><label for="fFormule">Formule / Pack *</label><select id="fFormule" required><option value="Pack Découverte — 5,400 DT/colis">Pack Découverte — 5,400 DT/colis</option><option value="Pack Business — 4,400 DT/colis">Pack Business — 4,400 DT/colis</option><option value="Pack Pro — 3,500 DT/colis">Pack Pro — 3,500 DT/colis</option><option value="Transport Utilitaire / Véhicule complet">Transport Utilitaire / Véhicule complet</option></select></div>
           <div class="menu-field"><label for="fChargement">Type de chargement *</label><select id="fChargement" required><option value="Colis / Cartons e-commerce (-5 kg)">Ex : Colis / Cartons e-commerce (-5 kg)</option><option value="Colis volumineux / Équipement">Colis volumineux / Équipement</option><option value="Meubles / Mobilier">Meubles / Mobilier</option><option value="Marchandises diverses">Marchandises diverses</option><option value="Véhicule complet">Véhicule complet</option></select></div>
           <div class="menu-field"><label for="fDate">Date souhaitée *</label><input type="text" id="fDate" placeholder="Ex : 25/12/2026" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required></div>
           <div class="menu-field"><label for="fHoraire">Créneau horaire *</label><select id="fHoraire" required><option value="Matin (08h - 12h)">Ex : Matin (08h - 12h)</option><option value="Urgent / Dès que possible">Urgent / Dès que possible</option><option value="Après-midi (12h - 17h)">Après-midi (12h - 17h)</option><option value="Soir (17h - 21h)">Soir (17h - 21h)</option><option value="Flexible">Flexible</option></select></div>
@@ -107,3 +107,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+
