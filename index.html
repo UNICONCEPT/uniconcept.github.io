@@ -6,186 +6,104 @@
   <title>UNICONCEPT — Transport utilitaire & Livraison rapide</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .menu-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px;
-      margin-top: 18px; align-items: end;
-    }
-    .menu-field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
-    .menu-field label { font-size: 13px; font-weight: 700; color: #101c30; margin: 0; }
+    .packs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 20px; }
+    .pack-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 20px 16px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transition: transform 0.2s; }
+    .pack-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(16,28,48,0.08); }
+    .pack-card.pro { background: #101c30; color: #fff; border-color: #c59b27; }
+    .pack-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; margin-bottom: 8px; }
+    .pack-card.pro .pack-tag { background: #c59b27; color: #101c30; }
+    .pack-title { font-size: 18px; font-weight: 800; margin: 0 0 4px 0; }
+    .pack-price { font-size: 22px; font-weight: 800; color: #b5891e; margin: 4px 0 10px 0; }
+    .pack-card.pro .pack-price { color: #f3d478; }
+    .pack-list { list-style: none; padding: 0; margin: 0 0 16px 0; font-size: 13px; line-height: 1.65; opacity: 0.9; }
+    .btn-pick { width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; background: #101c30; color: #fff; cursor: pointer; }
+    .pack-card.pro .btn-pick { background: linear-gradient(135deg, #f3d478, #c59b27); color: #101c30; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(16,28,48,0.72); z-index: 999; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal-box { background: #fff; border-radius: 18px; max-width: 700px; width: 100%; padding: 24px 20px; position: relative; max-height: 92vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 12px; right: 14px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 14px; }
+    .menu-field { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .menu-field label { font-size: 13px; font-weight: 700; color: #101c30; }
     .menu-field label .opt { font-weight: 400; color: #64748b; font-size: 12px; }
-    .menu-field select, .menu-field input {
-      width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 14px; background: #f8fafc; color: #101c30;
-      font-family: inherit; box-sizing: border-box;
-    }
-    .menu-field textarea {
-      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 14px; background: #f8fafc; color: #101c30;
-      font-family: inherit; box-sizing: border-box;
-    }
-    .menu-field select:focus, .menu-field input:focus, .menu-field textarea:focus {
-      outline: none; border-color: #c59b27; background: #fffbeb;
-      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18);
-    }
-    .auto-ticket {
-      display: none; margin-top: 22px; padding: 18px; border-radius: 14px;
-      background: #f0fdf4; border: 2px solid #22c55e; color: #14532d; text-align: left;
-    }
-    .auto-ticket h3 { margin: 0 0 8px 0; color: #15803d; font-size: 18px; }
-    .auto-recap {
-      background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #bbf7d0;
-      margin: 12px 0; font-size: 14px; line-height: 1.6; white-space: pre-line;
-    }
-    @media (max-width: 720px) { .menu-grid { grid-template-columns: 1fr; } }
+    .menu-field select, .menu-field input { width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #101c30; font-family: inherit; }
+    .menu-field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: #101c30; font-family: inherit; }
+    .auto-ticket { display: none; margin-top: 16px; padding: 14px; border-radius: 12px; background: #f0fdf4; border: 2px solid #22c55e; color: #14532d; text-align: left; }
+    .auto-recap { background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #bbf7d0; margin: 8px 0; font-size: 13px; line-height: 1.55; white-space: pre-line; }
+    @media (max-width: 680px) { .menu-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#">
-      <img src="assets/logo-rond.png" alt="UNICONCEPT">
-      <div class="brand-txt">
-        <strong>UNICONCEPT</strong>
-        <span>TRANSPORT · LIVRAISON RAPIDE</span>
-      </div>
-    </a>
+    <a class="brand" href="#"><img src="assets/logo-rond.png" alt="UNICONCEPT"><div class="brand-txt"><strong>UNICONCEPT</strong><span>TRANSPORT · LIVRAISON RAPIDE</span></div></a>
     <a id="waHeader" class="btn-wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </header>
-
   <section class="hero">
     <div class="hero-in">
       <p class="kicker">TRANSPORT UTILITAIRE · LIVRAISON RAPIDE · 7J/7</p>
       <h1>Petit prix, <em>grand service.</em></h1>
-      <div class="badges">
-        <span>Pick-up gratuit</span>
-        <span>Cash on Delivery</span>
-        <span>Tarif imbattable</span>
-      </div>
+      <div class="badges"><span>Pick-up gratuit</span><span>Cash on Delivery</span><span>Tarif imbattable</span></div>
       <p class="hero-sub">Grand Tunis en 24 h · 24 gouvernorats sur commande</p>
     </div>
   </section>
-
   <main class="wrap">
     <section class="card">
-      <div class="step">DEMANDE EXPRESS</div>
-      <h2>Configurez votre trajet & validez</h2>
-      <p class="muted">Remplissez les champs marqués d'une étoile (*) : confirmation immédiate.</p>
-
-      <form id="autoForm">
-        <div class="menu-grid">
-          <div class="menu-field">
-            <label for="fDepart">Lieu de départ *</label>
-            <select id="fDepart" required>
-              <option value="Tunis">Ex : Tunis</option>
-              <option value="Ariana (Raoued, Soukra, Menzah...)">Ariana (Raoued, Soukra, Menzah...)</option>
-              <option value="Ben Arous">Ben Arous</option>
-              <option value="Manouba">Manouba</option>
-              <option value="Autre gouvernorat (24 gouvernorats)">Autre gouvernorat (24 gouvernorats)</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fDestination">Destination *</label>
-            <select id="fDestination" required>
-              <option value="Grand Tunis (Livraison 24h)">Ex : Grand Tunis (Livraison 24h)</option>
-              <option value="Cap Bon (Nabeul, Hammamet...)">Cap Bon (Nabeul, Hammamet...)</option>
-              <option value="Sahel (Sousse, Monastir, Mahdia)">Sahel (Sousse, Monastir, Mahdia)</option>
-              <option value="Nord (Bizerte, Béja, Jendouba...)">Nord (Bizerte, Béja, Jendouba...)</option>
-              <option value="Centre & Sud (Sfax, Kairouan, Gabès...)">Centre & Sud (Sfax, Kairouan, Gabès...)</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fFormule">Formule / Pack *</label>
-            <select id="fFormule" required>
-              <option value="Pack Découverte — 5,400 DT/colis">Ex : Pack Découverte — 5,400 DT / colis</option>
-              <option value="Pack Business — 4,400 DT/colis">Pack Business — 4,400 DT / colis</option>
-              <option value="Pack Pro — Volume +500 colis/mois">Pack Pro — Volume +500 colis/mois</option>
-              <option value="Transport Utilitaire / Véhicule complet">Transport Utilitaire / Véhicule complet</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fChargement">Type de chargement *</label>
-            <select id="fChargement" required>
-              <option value="Colis / Cartons e-commerce (-5 kg)">Ex : Colis / Cartons e-commerce (-5 kg)</option>
-              <option value="Colis volumineux / Équipement">Colis volumineux / Équipement</option>
-              <option value="Meubles / Mobilier">Meubles / Mobilier</option>
-              <option value="Marchandises diverses">Marchandises diverses</option>
-              <option value="Véhicule complet">Véhicule complet</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fDate">Date souhaitée *</label>
-            <input type="text" id="fDate" placeholder="Ex : 25/12/2026" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required>
-          </div>
-
-          <div class="menu-field">
-            <label for="fHoraire">Créneau horaire *</label>
-            <select id="fHoraire" required>
-              <option value="Matin (08h - 12h)">Ex : Matin (08h - 12h)</option>
-              <option value="Urgent / Dès que possible">Urgent / Dès que possible</option>
-              <option value="Après-midi (12h - 17h)">Après-midi (12h - 17h)</option>
-              <option value="Soir (17h - 21h)">Soir (17h - 21h)</option>
-              <option value="Flexible">Flexible</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fOption">Option souhaitée <span class="opt">(optionnel)</span></label>
-            <select id="fOption">
-              <option value="">Ex : Pick-up gratuit + Cash on Delivery</option>
-              <option value="Pick-up gratuit + Cash on Delivery">Pick-up gratuit + Cash on Delivery</option>
-              <option value="Avec Retour colis (supplément)">Avec Retour colis (supplément)</option>
-              <option value="Avec Aide au chargement (supplément)">Avec Aide au chargement (supplément)</option>
-              <option value="Avec Hayon élévateur (sur demande)">Avec Hayon élévateur (sur demande)</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fProfil">Profil client <span class="opt">(optionnel)</span></label>
-            <select id="fProfil">
-              <option value="">Ex : Particulier / E-commerce</option>
-              <option value="Particulier">Particulier</option>
-              <option value="Professionnel / E-commerce">Professionnel / E-commerce</option>
-            </select>
-          </div>
-
-          <div class="menu-field">
-            <label for="fNom">Nom ou Société *</label>
-            <input type="text" id="fNom" placeholder="Ex : Société Atlas / Ahmed" required>
-          </div>
-
-          <div class="menu-field">
-            <label for="fTel">Téléphone *</label>
-            <input type="tel" id="fTel" placeholder="Ex : 55 123 456" required>
-          </div>
+      <div class="step">NOS FORMULES & TARIFS</div>
+      <h2>Choisissez votre formule</h2>
+      <p class="muted">Cliquez sur une formule pour ouvrir le formulaire de réservation immédiate.</p>
+      <div class="packs-grid">
+        <div class="pack-card">
+          <div><span class="pack-tag">1 à 100 colis / mois</span><h3 class="pack-title">Pack Découverte</h3><div class="pack-price">5,400 DT <small style="font-size:12px;">/ colis</small></div>
+          <ul class="pack-list"><li>✓ Pick-up gratuit</li><li>✓ Cash on Delivery inclus</li><li>✓ Grand Tunis en 24h</li></ul></div>
+          <button type="button" class="btn-pick" onclick="openBooking('Pack Découverte — 5,400 DT/colis')">Choisir ce pack</button>
         </div>
-
-        <div class="menu-field" style="margin-top: 16px;">
-          <label for="fDetails">Adresses exactes / Quantité / Détails <span class="opt">(optionnel)</span></label>
-          <textarea id="fDetails" rows="2" placeholder="Ex : 10 colis à récupérer à Raoued vers Tunis centre..."></textarea>
+        <div class="pack-card">
+          <div><span class="pack-tag">101 à 500 colis / mois</span><h3 class="pack-title">Pack Business</h3><div class="pack-price">4,400 DT <small style="font-size:12px;">/ colis</small></div>
+          <ul class="pack-list"><li>✓ Tarif préférentiel volume</li><li>✓ Pick-up gratuit quotidien</li><li>✓ 24 gouvernorats sur commande</li></ul></div>
+          <button type="button" class="btn-pick" onclick="openBooking('Pack Business — 4,400 DT/colis')">Choisir ce pack</button>
         </div>
-
-        <div class="actions" style="margin-top: 20px;">
-          <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;">Valider ma demande (confirmation immédiate)</button>
+        <div class="pack-card pro">
+          <div><span class="pack-tag">Volume +500 colis / mois</span><h3 class="pack-title">Pack Pro</h3><div class="pack-price">Sur mesure</div>
+          <ul class="pack-list"><li>✓ Remise maximale volume</li><li>✓ Collecte dédiée 7j/7</li><li>✓ Suivi VIP personnalisé</li></ul></div>
+          <button type="button" class="btn-pick" onclick="openBooking('Pack Pro — Volume +500 colis/mois')">Demander le tarif Pro</button>
         </div>
-      </form>
-
-      <div id="autoTicket" class="auto-ticket">
-        <h3>✅ Demande validée automatiquement !</h3>
-        <p style="margin:0; font-size:14px;">Votre demande est confirmée sans attente. Cliquez ci-dessous pour envoyer le récapitulatif sur WhatsApp :</p>
-        <div id="autoRecap" class="auto-recap"></div>
-        <a id="waDirect" class="btn btn-wa" href="#" target="_blank" rel="noopener" style="width:100%; justify-content:center;">Envoyer le récapitulatif sur WhatsApp</a>
+        <div class="pack-card">
+          <div><span class="pack-tag">Course à la demande</span><h3 class="pack-title">Utilitaire Complet</h3><div class="pack-price">Dès 35,000 DT</div>
+          <ul class="pack-list"><li>✓ Meubles, matériel, cartons</li><li>✓ Véhicule avec chauffeur</li><li>✓ Option aide au chargement</li></ul></div>
+          <button type="button" class="btn-pick" onclick="openBooking('Transport Utilitaire / Véhicule complet')">Réserver un utilitaire</button>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="foot">
-    <div>55 637 833 · contact@uniconcept.tn</div>
-    <div>© 2026 UNICONCEPT</div>
-  </footer>
-
+  <div id="bookingModal" class="modal-bg" onclick="if(event.target===this)closeBooking()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeBooking()">×</button>
+      <div class="step" style="margin-top:0;">DEMANDE EXPRESS</div>
+      <h2 style="margin-bottom:4px;">Finalisez votre réservation</h2>
+      <p class="muted" style="margin-top:4px;">Confirmation immédiate & envoi direct sur WhatsApp.</p>
+      <form id="autoForm">
+        <div class="menu-grid">
+          <div class="menu-field"><label for="fDepart">Lieu de départ *</label><select id="fDepart" required><option value="Tunis">Ex : Tunis</option><option value="Ariana (Raoued, Soukra, Menzah...)">Ariana (Raoued, Soukra, Menzah...)</option><option value="Ben Arous">Ben Arous</option><option value="Manouba">Manouba</option><option value="Autre gouvernorat (24 gouvernorats)">Autre gouvernorat (24 gouvernorats)</option></select></div>
+          <div class="menu-field"><label for="fDestination">Destination *</label><select id="fDestination" required><option value="Grand Tunis (Livraison 24h)">Ex : Grand Tunis (Livraison 24h)</option><option value="Cap Bon (Nabeul, Hammamet...)">Cap Bon (Nabeul, Hammamet...)</option><option value="Sahel (Sousse, Monastir, Mahdia)">Sahel (Sousse, Monastir, Mahdia)</option><option value="Nord (Bizerte, Béja, Jendouba...)">Nord (Bizerte, Béja, Jendouba...)</option><option value="Centre & Sud (Sfax, Kairouan, Gabès...)">Centre & Sud (Sfax, Kairouan, Gabès...)</option></select></div>
+          <div class="menu-field"><label for="fFormule">Formule / Pack *</label><select id="fFormule" required><option value="Pack Découverte — 5,400 DT/colis">Pack Découverte — 5,400 DT/colis</option><option value="Pack Business — 4,400 DT/colis">Pack Business — 4,400 DT/colis</option><option value="Pack Pro — Volume +500 colis/mois">Pack Pro — Volume +500 colis/mois</option><option value="Transport Utilitaire / Véhicule complet">Transport Utilitaire / Véhicule complet</option></select></div>
+          <div class="menu-field"><label for="fChargement">Type de chargement *</label><select id="fChargement" required><option value="Colis / Cartons e-commerce (-5 kg)">Ex : Colis / Cartons e-commerce (-5 kg)</option><option value="Colis volumineux / Équipement">Colis volumineux / Équipement</option><option value="Meubles / Mobilier">Meubles / Mobilier</option><option value="Marchandises diverses">Marchandises diverses</option><option value="Véhicule complet">Véhicule complet</option></select></div>
+          <div class="menu-field"><label for="fDate">Date souhaitée *</label><input type="text" id="fDate" placeholder="Ex : 25/12/2026" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required></div>
+          <div class="menu-field"><label for="fHoraire">Créneau horaire *</label><select id="fHoraire" required><option value="Matin (08h - 12h)">Ex : Matin (08h - 12h)</option><option value="Urgent / Dès que possible">Urgent / Dès que possible</option><option value="Après-midi (12h - 17h)">Après-midi (12h - 17h)</option><option value="Soir (17h - 21h)">Soir (17h - 21h)</option><option value="Flexible">Flexible</option></select></div>
+          <div class="menu-field"><label for="fOption">Option souhaitée <span class="opt">(optionnel)</span></label><select id="fOption"><option value="">Ex : Pick-up gratuit + Cash on Delivery</option><option value="Pick-up gratuit + Cash on Delivery">Pick-up gratuit + Cash on Delivery</option><option value="Avec Retour colis (supplément)">Avec Retour colis (supplément)</option><option value="Avec Aide au chargement (supplément)">Avec Aide au chargement (supplément)</option><option value="Avec Hayon élévateur (sur demande)">Avec Hayon élévateur (sur demande)</option></select></div>
+          <div class="menu-field"><label for="fProfil">Profil client <span class="opt">(optionnel)</span></label><select id="fProfil"><option value="">Ex : Particulier / E-commerce</option><option value="Particulier">Particulier</option><option value="Professionnel / E-commerce">Professionnel / E-commerce</option></select></div>
+          <div class="menu-field"><label for="fNom">Nom ou Société *</label><input type="text" id="fNom" placeholder="Ex : Société Atlas / Ahmed" required></div>
+          <div class="menu-field"><label for="fTel">Téléphone *</label><input type="tel" id="fTel" placeholder="Ex : 55 123 456" required></div>
+        </div>
+        <div class="menu-field" style="margin-top: 12px;"><label for="fDetails">Adresses exactes / Quantité / Détails <span class="opt">(optionnel)</span></label><textarea id="fDetails" rows="2" placeholder="Ex : 10 colis à récupérer à Raoued vers Tunis centre..."></textarea></div>
+        <div class="actions" style="margin-top: 16px;"><button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;">Valider ma demande (confirmation immédiate)</button></div>
+      </form>
+      <div id="autoTicket" class="auto-ticket">
+        <h3 style="margin:0 0 6px 0;color:#15803d;">✅ Demande validée automatiquement !</h3>
+        <div id="autoRecap" class="auto-recap"></div>
+        <a id="waDirect" class="btn btn-wa" href="#" target="_blank" rel="noopener" style="width:100%; justify-content:center;">Envoyer le récapitulatif sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><div>55 637 833 · contact@uniconcept.tn</div><div>© 2026 UNICONCEPT</div></footer>
   <script src="script.js"></script>
 </body>
 </html>
