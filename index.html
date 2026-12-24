@@ -68,7 +68,7 @@
     <section class="card">
       <div class="step">DEMANDE EXPRESS</div>
       <h2>Configurez votre trajet & validez</h2>
-      <p class="muted">Remplissez uniquement les champs marqués d'une étoile (*) : confirmation immédiate.</p>
+      <p class="muted">Remplissez les champs marqués d'une étoile (*) : confirmation immédiate.</p>
 
       <form id="autoForm">
         <div class="menu-grid">
@@ -105,10 +105,9 @@
           </div>
 
           <div class="menu-field">
-            <label for="fChargement">Type de chargement <span class="opt">(optionnel)</span></label>
-            <select id="fChargement">
-              <option value="">Ex : Colis / Cartons e-commerce (-5 kg)</option>
-              <option value="Colis / Cartons e-commerce (-5 kg)">Colis / Cartons e-commerce (-5 kg)</option>
+            <label for="fChargement">Type de chargement *</label>
+            <select id="fChargement" required>
+              <option value="Colis / Cartons e-commerce (-5 kg)">Ex : Colis / Cartons e-commerce (-5 kg)</option>
               <option value="Colis volumineux / Équipement">Colis volumineux / Équipement</option>
               <option value="Meubles / Mobilier">Meubles / Mobilier</option>
               <option value="Marchandises diverses">Marchandises diverses</option>
@@ -117,16 +116,15 @@
           </div>
 
           <div class="menu-field">
-            <label for="fDate">Date souhaitée <span class="opt">(optionnel)</span></label>
-            <input type="text" id="fDate" placeholder="Ex : 25/12/2026" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+            <label for="fDate">Date souhaitée *</label>
+            <input type="text" id="fDate" placeholder="Ex : 25/12/2026" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required>
           </div>
 
           <div class="menu-field">
-            <label for="fHoraire">Créneau horaire <span class="opt">(optionnel)</span></label>
-            <select id="fHoraire">
-              <option value="">Ex : Matin (08h - 12h)</option>
+            <label for="fHoraire">Créneau horaire *</label>
+            <select id="fHoraire" required>
+              <option value="Matin (08h - 12h)">Ex : Matin (08h - 12h)</option>
               <option value="Urgent / Dès que possible">Urgent / Dès que possible</option>
-              <option value="Matin (08h - 12h)">Matin (08h - 12h)</option>
               <option value="Après-midi (12h - 17h)">Après-midi (12h - 17h)</option>
               <option value="Soir (17h - 21h)">Soir (17h - 21h)</option>
               <option value="Flexible">Flexible</option>
