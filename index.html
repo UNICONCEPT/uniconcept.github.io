@@ -1,47 +1,193 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNICONCEPT — Transport utilitaire & Livraison rapide</title>
-<meta name="description" content="UNICONCEPT : transport utilitaire et livraison rapide en Tunisie. Petit prix, grand service. Choisissez, validez, envoyez.">
-<link rel="icon" href="assets/logo-rond.png"><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="#"><img src="assets/logo-rond.png" alt="UNICONCEPT"><span><b>UNI<em>CONCEPT</em></b><small>TRANSPORT · LIVRAISON RAPIDE</small></span></a>
-<nav><a href="#choix">Tarifs</a><a class="wa" href="https://wa.me/21655637833" target="_blank" rel="noopener">WhatsApp</a></nav></header>
-<main>
-<section class="hero"><div class="hero-in">
-<p class="kicker light">TRANSPORT UTILITAIRE · LIVRAISON RAPIDE · 7J/7</p>
-<h1>Petit prix, <em>grand service.</em></h1>
-<ul class="chips"><li>Pick-up gratuit</li><li>Cash on Delivery</li><li>Tarif imbattable</li></ul>
-<p class="hero-sub">Grand Tunis en 24 h · 24 gouvernorats sur commande</p>
-<div class="hero-cta"><button class="btn gold" onclick="setClient('Particulier')">Particulier</button>
-<button class="btn outline" onclick="setClient('Professionnel')">Professionnel</button></div>
-</div></section>
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNICONCEPT — Transport utilitaire & Livraison rapide</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .menu-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px;
+      margin-top: 18px; align-items: end;
+    }
+    .menu-field { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .menu-field label { font-size: 13px; font-weight: 700; color: #101c30; margin: 0; }
+    .menu-field label .opt { font-weight: 400; color: #64748b; font-size: 12px; }
+    .menu-field select, .menu-field input {
+      width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; background: #f8fafc; color: #101c30;
+      font-family: inherit; box-sizing: border-box;
+    }
+    .menu-field textarea {
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; background: #f8fafc; color: #101c30;
+      font-family: inherit; box-sizing: border-box;
+    }
+    .menu-field select:focus, .menu-field input:focus, .menu-field textarea:focus {
+      outline: none; border-color: #c59b27; background: #fffbeb;
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.18);
+    }
+    .auto-ticket {
+      display: none; margin-top: 22px; padding: 18px; border-radius: 14px;
+      background: #f0fdf4; border: 2px solid #22c55e; color: #14532d; text-align: left;
+    }
+    .auto-ticket h3 { margin: 0 0 8px 0; color: #15803d; font-size: 18px; }
+    .auto-recap {
+      background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #bbf7d0;
+      margin: 12px 0; font-size: 14px; line-height: 1.6; white-space: pre-line;
+    }
+    @media (max-width: 720px) { .menu-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <img src="assets/logo-rond.png" alt="UNICONCEPT">
+      <div class="brand-txt">
+        <strong>UNICONCEPT</strong>
+        <span>TRANSPORT · LIVRAISON RAPIDE</span>
+      </div>
+    </a>
+    <a id="waHeader" class="btn-wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </header>
 
-<section id="choix"><p class="kicker center">ÉTAPE 1</p><h2>Choisissez votre formule</h2>
-<div class="choices" id="choices"></div>
-<div class="condition"><span>Packs e-commerce jusqu'à 5 kg · Grand Tunis · régions sur commande</span><span>Remises selon volume mensuel réel, sans engagement minimum</span></div></section>
+  <section class="hero">
+    <div class="hero-in">
+      <p class="kicker">TRANSPORT UTILITAIRE · LIVRAISON RAPIDE · 7J/7</p>
+      <h1>Petit prix, <em>grand service.</em></h1>
+      <div class="badges">
+        <span>Pick-up gratuit</span>
+        <span>Cash on Delivery</span>
+        <span>Tarif imbattable</span>
+      </div>
+      <p class="hero-sub">Grand Tunis en 24 h · 24 gouvernorats sur commande</p>
+    </div>
+  </section>
 
-<section id="parcours"><p class="kicker center">ÉTAPE 2</p><h2>Validez votre prestation</h2>
-<form id="form" onsubmit="return false">
-<div class="row"><label>Départ *<input id="depart" placeholder="Ville / adresse"></label>
-<label>Destination *<input id="destination" placeholder="Ville / adresse"></label></div>
-<div class="row"><label>Date<input id="date" type="date"></label>
-<label>Horaire<select id="horaire"><option>Flexible</option><option>Matin</option><option>Après-midi</option><option>Soir</option><option>Urgent</option></select></label></div>
-<div class="row"><label>Chargement<select id="charge"><option>Colis / cartons</option><option>Meubles / mobilier</option><option>Matériel / équipement</option><option>Marchandises diverses</option><option>Véhicule complet</option></select></label>
-<label>Quantité / poids<input id="quantite" placeholder="Ex. 20 colis, 3 kg"></label></div>
-<div class="options">
-<label><input class="opt free" type="checkbox" value="Pick-up gratuit"> Pick-up <span class="gratuit">gratuit</span></label>
-<label><input class="opt free" type="checkbox" value="Cash on Delivery"> Cash on Delivery <span class="gratuit">gratuit</span></label>
-<label><input class="opt paid" type="checkbox" value="Retour (supplément)"> Retour <span class="supp">supplément</span></label>
-<label><input class="opt paid" type="checkbox" value="Aide au chargement (supplément)"> Aide au chargement <span class="supp">supplément</span></label></div>
-<div class="row"><label>Nom / Société *<input id="nom"></label>
-<label>Téléphone *<input id="telephone" type="tel"></label></div>
-<label>Détails (optionnel)<textarea id="details" placeholder="Dimensions, remarques…"></textarea></label>
-</form></section>
+  <main class="wrap">
+    <section class="card">
+      <div class="step">DEMANDE EXPRESS</div>
+      <h2>Configurez votre trajet & validez</h2>
+      <p class="muted">Remplissez uniquement les champs marqués d'une étoile (*) : confirmation immédiate.</p>
 
-<section id="validation"><p class="kicker center">ÉTAPE 3</p><h2>Votre récapitulatif</h2>
-<div id="recap" class="recap"></div>
-<label class="confirm"><input id="confirm" type="checkbox"> Je valide ma demande, tarif final et disponibilité confirmés par UNICONCEPT.</label>
-<button class="btn green" onclick="sendWA()">Valider et envoyer par WhatsApp</button>
-<button class="btn navy" onclick="sendEmail()">Valider et envoyer par email</button>
-<p class="note">55 637 833 · contact@uniconcept.tn</p></section>
-</main>
-<footer>© 2026 UNICONCEPT</footer>
-<script src="script.js"></script></body></html>
+      <form id="autoForm">
+        <div class="menu-grid">
+          <div class="menu-field">
+            <label for="fDepart">Lieu de départ *</label>
+            <select id="fDepart" required>
+              <option value="Tunis">Ex : Tunis</option>
+              <option value="Ariana (Raoued, Soukra, Menzah...)">Ariana (Raoued, Soukra, Menzah...)</option>
+              <option value="Ben Arous">Ben Arous</option>
+              <option value="Manouba">Manouba</option>
+              <option value="Autre gouvernorat (24 gouvernorats)">Autre gouvernorat (24 gouvernorats)</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fDestination">Destination *</label>
+            <select id="fDestination" required>
+              <option value="Grand Tunis (Livraison 24h)">Ex : Grand Tunis (Livraison 24h)</option>
+              <option value="Cap Bon (Nabeul, Hammamet...)">Cap Bon (Nabeul, Hammamet...)</option>
+              <option value="Sahel (Sousse, Monastir, Mahdia)">Sahel (Sousse, Monastir, Mahdia)</option>
+              <option value="Nord (Bizerte, Béja, Jendouba...)">Nord (Bizerte, Béja, Jendouba...)</option>
+              <option value="Centre & Sud (Sfax, Kairouan, Gabès...)">Centre & Sud (Sfax, Kairouan, Gabès...)</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fFormule">Formule / Pack *</label>
+            <select id="fFormule" required>
+              <option value="Pack Découverte — 5,400 DT/colis">Ex : Pack Découverte — 5,400 DT / colis</option>
+              <option value="Pack Business — 4,400 DT/colis">Pack Business — 4,400 DT / colis</option>
+              <option value="Pack Pro — Volume +500 colis/mois">Pack Pro — Volume +500 colis/mois</option>
+              <option value="Transport Utilitaire / Véhicule complet">Transport Utilitaire / Véhicule complet</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fChargement">Type de chargement <span class="opt">(optionnel)</span></label>
+            <select id="fChargement">
+              <option value="">Ex : Colis / Cartons e-commerce (-5 kg)</option>
+              <option value="Colis / Cartons e-commerce (-5 kg)">Colis / Cartons e-commerce (-5 kg)</option>
+              <option value="Colis volumineux / Équipement">Colis volumineux / Équipement</option>
+              <option value="Meubles / Mobilier">Meubles / Mobilier</option>
+              <option value="Marchandises diverses">Marchandises diverses</option>
+              <option value="Véhicule complet">Véhicule complet</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fDate">Date souhaitée <span class="opt">(optionnel)</span></label>
+            <input type="text" id="fDate" placeholder="Ex : 25/12/2026" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+          </div>
+
+          <div class="menu-field">
+            <label for="fHoraire">Créneau horaire <span class="opt">(optionnel)</span></label>
+            <select id="fHoraire">
+              <option value="">Ex : Matin (08h - 12h)</option>
+              <option value="Urgent / Dès que possible">Urgent / Dès que possible</option>
+              <option value="Matin (08h - 12h)">Matin (08h - 12h)</option>
+              <option value="Après-midi (12h - 17h)">Après-midi (12h - 17h)</option>
+              <option value="Soir (17h - 21h)">Soir (17h - 21h)</option>
+              <option value="Flexible">Flexible</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fOption">Option souhaitée <span class="opt">(optionnel)</span></label>
+            <select id="fOption">
+              <option value="">Ex : Pick-up gratuit + Cash on Delivery</option>
+              <option value="Pick-up gratuit + Cash on Delivery">Pick-up gratuit + Cash on Delivery</option>
+              <option value="Avec Retour colis (supplément)">Avec Retour colis (supplément)</option>
+              <option value="Avec Aide au chargement (supplément)">Avec Aide au chargement (supplément)</option>
+              <option value="Avec Hayon élévateur (sur demande)">Avec Hayon élévateur (sur demande)</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fProfil">Profil client <span class="opt">(optionnel)</span></label>
+            <select id="fProfil">
+              <option value="">Ex : Particulier / E-commerce</option>
+              <option value="Particulier">Particulier</option>
+              <option value="Professionnel / E-commerce">Professionnel / E-commerce</option>
+            </select>
+          </div>
+
+          <div class="menu-field">
+            <label for="fNom">Nom ou Société *</label>
+            <input type="text" id="fNom" placeholder="Ex : Société Atlas / Ahmed" required>
+          </div>
+
+          <div class="menu-field">
+            <label for="fTel">Téléphone *</label>
+            <input type="tel" id="fTel" placeholder="Ex : 55 123 456" required>
+          </div>
+        </div>
+
+        <div class="menu-field" style="margin-top: 16px;">
+          <label for="fDetails">Adresses exactes / Quantité / Détails <span class="opt">(optionnel)</span></label>
+          <textarea id="fDetails" rows="2" placeholder="Ex : 10 colis à récupérer à Raoued vers Tunis centre..."></textarea>
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+          <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center;">Valider ma demande (confirmation immédiate)</button>
+        </div>
+      </form>
+
+      <div id="autoTicket" class="auto-ticket">
+        <h3>✅ Demande validée automatiquement !</h3>
+        <p style="margin:0; font-size:14px;">Votre demande est confirmée sans attente. Cliquez ci-dessous pour envoyer le récapitulatif sur WhatsApp :</p>
+        <div id="autoRecap" class="auto-recap"></div>
+        <a id="waDirect" class="btn btn-wa" href="#" target="_blank" rel="noopener" style="width:100%; justify-content:center;">Envoyer le récapitulatif sur WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>55 637 833 · contact@uniconcept.tn</div>
+    <div>© 2026 UNICONCEPT</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
