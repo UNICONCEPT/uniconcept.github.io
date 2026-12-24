@@ -164,3 +164,13 @@ form{margin-top:24px;padding:24px;gap:13px}
 .choice.pack3 .pack-name{color:#fff!important}
 .choice.pack3 .pack-name span{color:var(--gold2)!important}
 .choice.pack3 .badge{background:linear-gradient(135deg,var(--gold2),var(--gold))!important;color:#101c30!important}
+
+/* Correctif affichage mobile et contraste Pack Pro */
+html, body { max-width: 100%; overflow-x: hidden; }
+.choice.pack3 .pack-name { color: #fff !important; }
+.choice.pack3 .pack-name span { color: var(--gold2) !important; }
+.choice.pack3 .badge { background: linear-gradient(135deg, var(--gold2), var(--gold)) !important; color: #101c30 !important; }
+@media (max-width: 760px) {
+  .kicker, .hero-sub, h2, .condition span { white-space: normal !important; }
+  .hero h1 { white-space: normal !important; font-size: 34px !important; }
+}
